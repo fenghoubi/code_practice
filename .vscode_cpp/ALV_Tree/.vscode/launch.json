@@ -1,0 +1,63 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // ============================================================
+            // CMake 多文件工程调试配置（本文件夹唯一用途）
+            // ============================================================
+            // program 由 CMake Tools 解析出 build 目录里真实的 exe 路径，
+            // 配合 settings.json 的 cmake.buildBeforeRun=true，
+            // 按 F5 会先自动构建、再填入路径。
+            // 所以改目标名、改构建目录都不会让这里失效。
+            "name": "CMake Target (UCRT64)",
+            "type": "cppdbg",
+            "request": "launch",
+
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "stopAtEntry": false,
+
+            // 工作目录 = 工程根目录。
+            // 如果程序用相对路径读取的是"和 exe 放在一起的数据文件"，
+            // 把下面这行换成：
+            //   "cwd": "${command:cmake.launchTargetDirectory}",
+            "cwd": "${workspaceFolder}",
+
+            // 让被调试程序也能找到 UCRT64 的运行时 DLL（libstdc++-6.dll 等），
+            // 否则双击能跑、在 VS Code 里启动却报缺 dll。
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "D:/msys2/ucrt64/bin;${env:PATH}"
+                }
+            ],
+
+            // 独立控制台：cin/cout 交互正常，程序结束后窗口停留。
+            // 注意：cppdbg 下起作用的只有 externalConsole，
+            // 不要再同时写 "console": "externalTerminal"，两者语义重叠。
+            "externalConsole": true,
+            "avoidWindowsConsoleRedirection": true,
+
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:/msys2/ucrt64/bin/gdb.exe",
+
+            "setupCommands": [
+                {
+                    "description": "enable pretty-printing (STL containers readable)",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "disable gdb confirm prompts",
+                    "text": "set confirm off",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "allow pending breakpoints",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

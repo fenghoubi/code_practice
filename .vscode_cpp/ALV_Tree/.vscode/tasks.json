@@ -2,18 +2,19 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "CMake: configure",
             // 用 MSYS2 UCRT64 工具链配置工程，生成 build/
+            // 首次打开、改了 CMakeLists.txt、或换了编译器时才需要跑
+            "label": "CMake: configure",
             "detail": "configure project with MSYS2 UCRT64 toolchain",
             "type": "cmake",
             "command": "configure",
             "problemMatcher": []
         },
         {
-            // Ctrl+Shift+B 默认调用的任务；F5 调试时 CMake Tools 也会自动构建
+            // Ctrl+Shift+B 默认调用的任务
+            // 编译失败时，报错会进"问题"面板，双击可跳到源码行
             "label": "CMake: build",
-            // 构建 my_app（多文件工程）
-            "detail": "build all targets (my_app)",
+            "detail": "build all targets (Ctrl+Shift+B)",
             "type": "cmake",
             "command": "build",
             "targets": [
@@ -23,14 +24,14 @@
                 "kind": "build",
                 "isDefault": true
             },
-            // 用 $gcc 解析器，编译报错能直接在"问题"面板点击跳转到源码行
             "problemMatcher": [
                 "$gcc"
             ]
         },
         {
+            // 改了 CMakeLists.txt 里的头文件路径、编译选项之后用这个，
+            // 比单独 clean + build 少一次手动操作
             "label": "CMake: clean rebuild",
-            // 清理后重新构建全部目标
             "detail": "clean then rebuild all targets",
             "type": "cmake",
             "command": "cleanRebuild",
@@ -42,11 +43,25 @@
             ]
         },
         {
+            // 只删构建产物，不动源码
             "label": "CMake: clean",
-            // 删除构建产物
             "detail": "remove build artifacts",
             "type": "cmake",
             "command": "clean",
+            "problemMatcher": []
+        },
+        {
+            // 不调试、只跑一遍看输出（比 F5 快，适合验证结果）
+            "label": "CMake: run (no debug)",
+            "detail": "run the selected launch target without debugging",
+            "type": "shell",
+            "command": "${command:cmake.launchTargetPath}",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "CMake: build"
+            ],
             "problemMatcher": []
         }
     ]

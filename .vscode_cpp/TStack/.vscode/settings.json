@@ -86,5 +86,14 @@
     },
     "cmake.configureArgs": [
         "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
-    ]
+    ],
+// ======== Vim 插件配置 ========
+"vim.useSystemClipboard": true,
+"vim.handleKeys": {
+    "<C-c>": false,
+    "<C-v>": false
+},
+"vim.insertModeKeyBindings": [
+    { "before": ["j", "k"], "after": ["<Esc>"] }
+]
 }

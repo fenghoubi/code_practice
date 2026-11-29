@@ -1,0 +1,91 @@
+{
+    // ============================================================
+    // settings.json —— 编辑器 / 终端 / CMake 全局配置
+    // 约定：所有"值"用 ASCII，中文只写在注释里（避免编码误判）
+    // ============================================================
+
+    // ---------- 编码 ----------
+    // 与原来保持一致：强制 UTF-8、禁止猜测编码。
+    // files.autoGuessEncoding=false 是关键，否则中文 Windows 上
+    // 无 BOM 的 UTF-8 会被猜成 GBK，注释和字符串一起乱码。
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+
+    // ---------- 文件关联 ----------
+    // 本项目以 C++ 为主，*.h 按 C++ 解析。
+    // 如果整份工作区是纯 C 项目（例如 C Primer Plus 的 ADT 代码），
+    // 把 "*.h" 改成 "c"，否则 C 专有写法会被 C++ 规则误报。
+    "files.associations": {
+        "*.h": "cpp",
+        "*.hpp": "cpp",
+        "*.c": "c",
+        "*.cpp": "cpp"
+    },
+
+    // ---------- IntelliSense 全局兜底 ----------
+    // 工程级细节放在 .vscode/c_cpp_properties.json；
+    // 这里只保留"打开任意单个文件也能工作"的最小配置。
+    // 原来有一项 "C_Cpp.default.compilerArgs": ["-std=c++17"] —— 已删除：
+    // compilerArgs 会作用到所有语言的 IntelliSense 查询，
+    // 打开 .c 文件时把 -std=c++17 传给 C 编译器会出问题。
+    // 标准已经在下面 cppStandard / cStandard 里分别指定了。
+    "C_Cpp.default.compilerPath": "D:/msys2/ucrt64/bin/g++.exe",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.cppStandard": "c++17",
+
+    // ---------- 终端 ----------
+    "terminal.integrated.profiles.windows": {
+        "MSYS2 UCRT64": {
+            "path": "D:\\msys2\\usr\\bin\\bash.exe",
+            "args": ["--login", "-i"],
+            "env": {
+                "MSYSTEM": "UCRT64",
+                "CHERE_INVOKING": "1",
+                "MSYS2_PATH_TYPE": "inherit"
+            },
+            "icon": "terminal-bash"
+        },
+        "cmd (UCRT64 PATH)": {
+            "path": "C:\\Windows\\System32\\cmd.exe",
+            "args": [],
+            "env": {
+                "PATH": "D:/msys2/ucrt64/bin;${env:PATH}"
+            }
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "MSYS2 UCRT64",
+    "terminal.integrated.env.windows": {
+        "PATH": "D:/msys2/ucrt64/bin;${env:PATH}"
+    },
+
+    // ---------- CMake Tools ----------
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    // 显式指定 Debug：断点和变量查看需要 -g。
+    // 不写的话 CMake Tools 会用默认值，换机器/换版本时行为可能变。
+    "cmake.buildType": "Debug",
+    "cmake.configureOnOpen": true,
+    "cmake.buildBeforeRun": true,
+    "cmake.saveBeforeBuild": true,
+    // 0 表示按 CPU 核心数自动决定；写死数字只在单机上有意义。
+    "cmake.parallelJobs": 0,
+    "cmake.configureSettings": {
+        "CMAKE_MAKE_PROGRAM": "D:/msys2/ucrt64/bin/mingw32-make.exe",
+        "CMAKE_C_COMPILER": "D:/msys2/ucrt64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "D:/msys2/ucrt64/bin/g++.exe"
+    },
+    "cmake.configureArgs": [
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+    ],
+
+    // ---------- Vim ----------
+    "vim.useSystemClipboard": true,
+    "vim.handleKeys": {
+        "<C-c>": false,
+        "<C-v>": false
+    },
+    "vim.insertModeKeyBindings": [
+        { "before": ["j", "k"], "after": ["<Esc>"] }
+    ]
+}

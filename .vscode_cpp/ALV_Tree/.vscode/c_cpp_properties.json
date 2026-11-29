@@ -1,0 +1,44 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "MSYS2-UCRT64",
+            "compilerPath": "D:/msys2/ucrt64/bin/g++.exe",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64",
+
+            // 首选方案：完全按 CMake 的真实编译命令工作。
+            // include 路径、宏、标准全部来自实际构建，不会和编译结果不一致。
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+
+            // 兜底方案：compile_commands.json 还没生成时（首次打开、未 configure）。
+            //
+            // 这里只列工程自己的目录，不再手写
+            //   D:/msys2/ucrt64/include/c++/16.2.0/...
+            // 原因有两个：
+            //   1) 版本号写死后，MSYS2 把 GCC 从 16.2.0 升到 16.3 就全部失效；
+            //   2) 只要设置了 compilerPath，C/C++ 扩展会自动向这个编译器
+            //      询问系统头文件路径并加入 IntelliSense，不需要手写。
+            "includePath": [
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/src"
+            ],
+
+            // 原来的 defines 里有 _DEBUG / UNICODE / _UNICODE —— 已删除。
+            // 这三者是 MSVC 与 Windows SDK 的约定，MinGW-GCC 下没有意义；
+            // 尤其 _DEBUG 可能让某些第三方头文件走进不同分支。
+            // 确实需要宏时，在 CMakeLists.txt 里用 target_compile_definitions 加，
+            // 而不是写在 IntelliSense 配置里（否则会和真实编译不一致）。
+            "defines": [],
+
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/include",
+                    "${workspaceFolder}/src"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ]
+}
